@@ -953,7 +953,7 @@ export default function ProjectsSection() {
       ref={sectionRef}
       aria-label="The Frontier of Things I've Built — Projects"
       className="relative w-full overflow-hidden"
-      style={{ background: "var(--bg-deep)", paddingBottom: "9rem" }}
+      style={{ background: "var(--bg-deep)", paddingBottom: "4rem" }}
     >
       {/* ── Cartographic background layer ── */}
       <TopoContoursTopRight />

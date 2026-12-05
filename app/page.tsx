@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 // import AboutSection from "@/components/AboutSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import SkillsSection from "@/components/SkillsSection";
 
 export default function Home() {
   return (
@@ -15,19 +16,8 @@ export default function Home() {
       {/* ── Projects ──────────────────────────────────────────────── */}
       <ProjectsSection />
 
-      <section
-        id="skills"
-        className="min-h-screen flex items-center justify-center"
-        style={{ background: "var(--bg-dark)" }}
-        aria-label="Skills section"
-      >
-        <p
-          className="font-rye text-sm tracking-widest uppercase"
-          style={{ color: "var(--muted)" }}
-        >
-          Skills — Coming Soon
-        </p>
-      </section>
+      {/* ── Skills ────────────────────────────────────────────────── */}
+      <SkillsSection />
 
       <section
         id="contact"
