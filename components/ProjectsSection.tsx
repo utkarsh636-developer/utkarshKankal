@@ -1000,7 +1000,7 @@ export default function ProjectsSection() {
             animate={inView ? "visible" : "hidden"}
             className="font-rye leading-[1.04] tracking-tight"
             style={{
-              fontSize: "clamp(2.6rem, 8.5vw, 7rem)",
+              fontSize: "clamp(2.2rem, 6vw, 4.75rem)",
               color: "#F0E2C5",
             }}
           >
