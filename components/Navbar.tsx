@@ -121,8 +121,8 @@ export default function Navbar() {
 
             {/* Resume button matching reference styling */}
             <a
-              href="/resume.pdf"
-              download
+              href="/Utkarsh_Kankal_Resume.pdf"
+              download="Utkarsh_Kankal_Resume.pdf"
               className="group relative inline-flex items-center gap-2.5 px-4.5 py-2 font-rye text-[11px] tracking-[0.14em] uppercase transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6BD91] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17100D]"
               style={{
                 color: "#F0E2C5",
@@ -261,8 +261,8 @@ export default function Navbar() {
               })}
 
               <motion.a
-                href="/resume.pdf"
-                download
+                href="/Utkarsh_Kankal_Resume.pdf"
+                download="Utkarsh_Kankal_Resume.pdf"
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.08 * NAV_LINKS.length, duration: 0.4 }}

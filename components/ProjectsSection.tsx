@@ -29,150 +29,6 @@ const fadeIn = (delay = 0) => ({
 });
 
 /* ═══════════════════════════════════════════════════════════════════════
-   BACKGROUND — TOPOGRAPHIC CONTOURS
-   Two corner compositions: upper-right and lower-right.
-   Elevated contour lines imitating old survey maps.
-═══════════════════════════════════════════════════════════════════════ */
-function TopoContoursTopRight() {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute top-0 right-0 w-[500px] lg:w-[700px] h-[460px] pointer-events-none select-none overflow-hidden"
-      style={{ opacity: 0.18 }}
-    >
-      <svg viewBox="0 0 700 460" fill="none" className="w-full h-full">
-        {[
-          "M 700,10 C 590,8 500,70 460,145 C 420,222 440,290 490,338 C 542,388 630,405 700,410",
-          "M 700,50 C 605,48 528,102 492,172 C 455,243 474,306 522,350 C 572,396 648,410 700,415",
-          "M 700,92 C 625,90 558,136 526,200 C 494,265 512,322 558,363 C 605,404 665,414 700,418",
-          "M 700,135 C 648,133 592,170 565,228 C 538,287 554,336 597,374 C 639,410 683,418 700,420",
-          "M 700,180 C 668,178 626,206 606,257 C 586,308 600,347 636,380 C 672,412 695,418 700,420",
-        ].map((d, i) => (
-          <path
-            key={i}
-            d={d}
-            stroke="#C6A16A"
-            strokeWidth={i === 0 || i === 3 ? 1.1 : 0.75}
-          />
-        ))}
-        {/* Secondary lobe sweeping in from top */}
-        {[
-          "M 420,0 C 390,55 400,120 445,178 C 490,236 565,268 640,248",
-          "M 370,0 C 342,66 352,138 405,205 C 458,272 538,304 616,284",
-          "M 320,0 C 295,78 305,158 362,232 C 420,306 505,338 594,318",
-        ].map((d, i) => (
-          <path
-            key={`lobe-${i}`}
-            d={d}
-            stroke="#C6A16A"
-            strokeWidth={0.6 - i * 0.1}
-          />
-        ))}
-        {/* Altitude tick marks on the outermost contour */}
-        {[
-          { x: 490, y: 338, label: "2400" },
-          { x: 460, y: 145, label: "2600" },
-          { x: 700, y: 10, label: "2800" },
-        ].map(({ x, y, label }) => (
-          <g key={label} transform={`translate(${x},${y})`}>
-            <line x1="0" y1="0" x2="8" y2="-4" stroke="#C6A16A" strokeWidth="0.75" />
-            <text
-              x="10"
-              y="-5"
-              fill="#C6A16A"
-              fontSize="6"
-              fontFamily="var(--font-inter), sans-serif"
-              letterSpacing="0.1em"
-            >
-              {label}
-            </text>
-          </g>
-        ))}
-      </svg>
-    </div>
-  );
-}
-
-function TopoContoursBottomRight() {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute bottom-0 right-0 w-[380px] lg:w-[520px] h-[300px] pointer-events-none select-none overflow-hidden"
-      style={{ opacity: 0.14 }}
-    >
-      <svg viewBox="0 0 540 320" fill="none" className="w-full h-full">
-        {[
-          "M 560,300 C 455,290 395,246 365,190 C 335,134 352,80 406,36",
-          "M 560,262 C 472,252 418,215 392,166 C 365,118 382,72 430,34",
-          "M 560,222 C 480,212 435,183 412,142 C 389,101 406,64 448,30",
-          "M 360,320 C 342,265 358,210 405,165 C 452,120 520,100 560,100",
-        ].map((d, i) => (
-          <path key={i} d={d} stroke="#C6A16A" strokeWidth={i === 0 ? 1 : 0.65} />
-        ))}
-      </svg>
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
-   LEFT MAP MEASUREMENT RULER
-   Rendered only on large screens. Pure SVG for precision.
-═══════════════════════════════════════════════════════════════════════ */
-function LeftRuler() {
-  const labels = ["01.200", "02.400", "03.600", "04.800", "06.000"];
-  return (
-    <div
-      aria-hidden="true"
-      className="hidden xl:block absolute left-5 top-28 bottom-28 w-6 pointer-events-none select-none"
-      style={{ opacity: 0.22 }}
-    >
-      <svg
-        width="24"
-        height="100%"
-        viewBox="0 0 24 600"
-        preserveAspectRatio="none"
-        fill="none"
-      >
-        {/* Spine */}
-        <line x1="6" y1="0" x2="6" y2="600" stroke="#C6A16A" strokeWidth="0.75" />
-        {/* Ticks */}
-        {Array.from({ length: 61 }).map((_, i) => {
-          const y = (i / 60) * 600;
-          const isMajor = i % 12 === 0;
-          const isMid = i % 6 === 0 && !isMajor;
-          return (
-            <g key={i}>
-              <line
-                x1="6"
-                y1={y}
-                x2={6 + (isMajor ? 14 : isMid ? 9 : 5)}
-                y2={y}
-                stroke="#C6A16A"
-                strokeWidth={isMajor ? 1 : 0.65}
-              />
-              {isMajor && i > 0 && (
-                <text
-                  x="22"
-                  y={y + 3}
-                  fill="#C6A16A"
-                  fontSize="6"
-                  fontFamily="var(--font-inter), monospace"
-                  letterSpacing="0.08em"
-                  textAnchor="middle"
-                  transform={`rotate(-90, 22, ${y})`}
-                >
-                  {labels[i / 12 - 1] ?? ""}
-                </text>
-              )}
-            </g>
-          );
-        })}
-      </svg>
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
    EXPEDITION ROUTE
    Drawn as a fixed-position SVG using percentage-based layout.
    preserveAspectRatio="xMidYMid meet" keeps proportions stable.
@@ -660,17 +516,17 @@ function BookKaroIllustration() {
           {/* Data modules */}
           <g fill="#C6A16A" opacity="0.82">
             {[
-              [54,12],[66,12],[78,12],[54,24],[78,24],
-              [54,36],[66,36],
-              [12,54],[24,54],[36,54],[12,66],[36,66],[12,78],
-              [66,54],[78,54],[90,54],[66,66],[90,66],[66,78],[78,78],[90,78],
-              [102,54],[114,54],[102,66],[114,66],[102,78],
-              [54,54],[42,54],[42,66],[42,78],[54,78],[54,66],
-              [54,90],[66,90],[90,90],[102,90],[114,90],[126,90],[138,90],
-              [54,102],[78,102],[114,102],[126,102],
-              [54,114],[66,114],[78,114],[90,114],[102,114],[114,114],
-              [54,126],[90,126],[114,126],[138,126],
-              [54,138],[66,138],[90,138],[102,138],[114,138],[126,138],
+              [54, 12], [66, 12], [78, 12], [54, 24], [78, 24],
+              [54, 36], [66, 36],
+              [12, 54], [24, 54], [36, 54], [12, 66], [36, 66], [12, 78],
+              [66, 54], [78, 54], [90, 54], [66, 66], [90, 66], [66, 78], [78, 78], [90, 78],
+              [102, 54], [114, 54], [102, 66], [114, 66], [102, 78],
+              [54, 54], [42, 54], [42, 66], [42, 78], [54, 78], [54, 66],
+              [54, 90], [66, 90], [90, 90], [102, 90], [114, 90], [126, 90], [138, 90],
+              [54, 102], [78, 102], [114, 102], [126, 102],
+              [54, 114], [66, 114], [78, 114], [90, 114], [102, 114], [114, 114],
+              [54, 126], [90, 126], [114, 126], [138, 126],
+              [54, 138], [66, 138], [90, 138], [102, 138], [114, 138], [126, 138],
             ].map(([x, y], i) => (
               <rect key={i} x={x} y={y} width="10" height="10" />
             ))}
@@ -952,25 +808,22 @@ export default function ProjectsSection() {
       id="projects"
       ref={sectionRef}
       aria-label="The Frontier of Things I've Built — Projects"
-      className="relative w-full overflow-hidden"
-      style={{ background: "var(--bg-deep)", paddingBottom: "4rem" }}
+      className="relative z-10 w-full overflow-hidden"
+      style={{ paddingBottom: "1.5rem" }}
     >
       {/* ── Cartographic background layer ── */}
-      <TopoContoursTopRight />
-      <TopoContoursBottomRight />
-      <LeftRuler />
       <ExpeditionRoute />
 
       {/* ── Main content ── */}
       <div
         className="max-w-7xl mx-auto relative z-10"
-        style={{ padding: "7rem 1.5rem 0" }}
+        style={{ padding: "6rem 1.5rem 0" }}
       >
         {/* ════════════════════════════════════════════════════════
             1 — SECTION OPENING
         ════════════════════════════════════════════════════════ */}
         <div className="mb-20 sm:mb-28">
-          {/* Chapter label — with flanking gold lines */}
+          {/* Chapter label — with right fading gold line */}
           <motion.div
             variants={fadeIn(0)}
             initial="hidden"
@@ -978,12 +831,8 @@ export default function ProjectsSection() {
             className="flex items-center gap-3 mb-7"
           >
             <span
-              className="hidden sm:block h-px w-10 shrink-0"
-              style={{ background: "linear-gradient(to right, transparent, #C6A16A)" }}
-            />
-            <span
-              className="font-rye text-[10px] sm:text-[11px] tracking-[0.3em] uppercase select-none"
-              style={{ color: "#C6A16A", opacity: 0.8 }}
+              className="font-rye text-[10px] sm:text-[11px] tracking-[0.26em] uppercase select-none"
+              style={{ color: "#C6A16A", opacity: 0.85 }}
             >
               CHAPTER III / THE WORKS
             </span>
@@ -998,9 +847,9 @@ export default function ProjectsSection() {
             variants={fadeUp(0.08, 36)}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            className="font-rye leading-[1.04] tracking-tight"
+            className="font-rye uppercase leading-[1.02] tracking-tight"
             style={{
-              fontSize: "clamp(2.2rem, 6vw, 4.75rem)",
+              fontSize: "clamp(2rem, 3.25vw, 3.25rem)",
               color: "#F0E2C5",
             }}
           >
@@ -1373,42 +1222,26 @@ export default function ProjectsSection() {
           variants={fadeUp(0.62)}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="mt-32 sm:mt-44 flex flex-col items-center text-center"
+          className="mt-20 sm:mt-24 flex flex-col items-center text-center"
         >
           {/* Full-width divider */}
           <div
-            className="w-full max-w-5xl h-px mb-14"
+            className="w-full max-w-5xl h-px mb-10"
             style={{
               background:
                 "linear-gradient(to right, transparent, rgba(198,161,106,0.45) 20%, rgba(198,161,106,0.45) 80%, transparent)",
             }}
           />
 
-          {/* Closing heading */}
-          <h3
-            className="font-rye text-[#F0E2C5] uppercase tracking-wide leading-tight"
-            style={{ fontSize: "clamp(1.5rem, 4.5vw, 3.8rem)" }}
-          >
-            THE NEXT CHAPTER IS STILL UNWRITTEN.
-          </h3>
-
           {/* Supporting Cormorant line */}
           <p
-            className="font-cormorant italic max-w-md mt-4 leading-relaxed"
+            className="font-cormorant italic max-w-lg leading-relaxed"
             style={{
-              fontSize: "clamp(1.05rem, 1.8vw, 1.3rem)",
-              color: "rgba(240,226,197,0.65)",
+              fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)",
+              color: "rgba(240,226,197,0.72)",
             }}
           >
-            There&apos;s always another idea waiting to become something real.
-          </p>
-
-          {/* Small cartographic note */}
-          <p
-            className="font-inter uppercase tracking-widest mt-8"
-            style={{ fontSize: "9px", color: "rgba(138,122,104,0.5)" }}
-          >
-            END OF CHAPTER III
+            Always another idea waiting to become something real.
           </p>
         </motion.div>
       </div>

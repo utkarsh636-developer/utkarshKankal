@@ -1,336 +1,301 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
-/* ─────────────────────────────────────────────────────────────────────
-   Image: /images/parchment2.jpg — 1024×682 px (ratio 66.6 %)
-   Strategy: `mix-blend-mode: lighten` on the <img> tag.
-     • Pure black (#000000) around the parchment reads as the lightest
-       of (black, site-bg #17100D) → site-bg wins → edge is invisible.
-     • The warm golden parchment tones are lighter than the dark bg →
-       parchment wins → shows the texture perfectly.
-   The image sits in a CSS-grid cell together with the text so both
-   share the same layout slot. On desktop the image is taller and
-   determines the row height; on mobile the text is taller and the
-   image stretches to fill (acceptable, edges still invisible).
-───────────────────────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════
+   ANIMATION PRESETS
+   Restrained editorial entrance matching Hero, Projects, and Skills.
+═══════════════════════════════════════════════════════════════════════ */
+const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-/* ── Entrance animation ── */
-const fadeUp = (delay = 0) => ({
-  hidden: { opacity: 0, y: 24 },
+const makeFadeUp = (delay: number, reduceMotion: boolean) => ({
+  hidden: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.8,
-      delay,
-      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-    },
+    transition: reduceMotion
+      ? { duration: 0 }
+      : { duration: 0.75, delay, ease },
   },
 });
 
-/* ── Wavy ink label line ── */
-function InkRule({ flex = false, opacity = 0.3 }: { flex?: boolean; opacity?: number }) {
+const makeFadeIn = (delay: number, reduceMotion: boolean) => ({
+  hidden: reduceMotion ? { opacity: 1 } : { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: reduceMotion
+      ? { duration: 0 }
+      : { duration: 0.85, delay, ease },
+  },
+});
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ORNAMENTAL DIVIDERS (Recreated as crisp inline vector SVG)
+═══════════════════════════════════════════════════════════════════════ */
+
+/** Top double-rule + central 4-point diamond star under "A LITTLE ABOUT ME" */
+function LabelOrnament() {
   return (
     <svg
-      viewBox="0 0 300 6"
-      preserveAspectRatio="none"
+      viewBox="0 0 280 18"
+      fill="none"
+      className="w-[210px] sm:w-[260px] h-[16px] mx-auto mt-2.5 select-none pointer-events-none"
       aria-hidden="true"
-      style={{
-        display: "block",
-        width: flex ? "100%" : "300px",
-        height: "5px",
-        opacity,
-      }}
     >
+      {/* Primary horizontal lines flanking center diamond */}
+      <line
+        x1="0"
+        y1="7"
+        x2="128"
+        y2="7"
+        stroke="url(#about-gold-left)"
+        strokeWidth="0.9"
+      />
+      <line
+        x1="152"
+        y1="7"
+        x2="280"
+        y2="7"
+        stroke="url(#about-gold-right)"
+        strokeWidth="0.9"
+      />
+      {/* Secondary hairline accent underneath */}
+      <line
+        x1="46"
+        y1="10.5"
+        x2="132"
+        y2="10.5"
+        stroke="url(#about-gold-left)"
+        strokeWidth="0.55"
+        strokeOpacity="0.6"
+      />
+      <line
+        x1="148"
+        y1="10.5"
+        x2="234"
+        y2="10.5"
+        stroke="url(#about-gold-right)"
+        strokeWidth="0.55"
+        strokeOpacity="0.6"
+      />
+      {/* Center 4-point diamond star */}
       <path
-        d="M0,3 Q37,1 75,3 Q112,5 150,3 Q187,1 225,3 Q262,5 300,3"
-        fill="none"
-        stroke="#3A2010"
-        strokeWidth="1"
+        d="M 140,1.5 L 142.2,5.8 L 146.5,8 L 142.2,10.2 L 140,14.5 L 137.8,10.2 L 133.5,8 L 137.8,5.8 Z"
+        stroke="#C6A16A"
+        strokeWidth="0.85"
+        fill="#17100D"
+      />
+      <circle cx="140" cy="8" r="1.1" fill="#C6A16A" />
+
+      <defs>
+        <linearGradient id="about-gold-left" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#C6A16A" stopOpacity="0" />
+          <stop offset="45%" stopColor="#C6A16A" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#C6A16A" stopOpacity="0.95" />
+        </linearGradient>
+        <linearGradient id="about-gold-right" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#C6A16A" stopOpacity="0.95" />
+          <stop offset="55%" stopColor="#C6A16A" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#C6A16A" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+/** Central scrollwork fleuron between introduction and closing line */
+function FleuronDivider() {
+  return (
+    <svg
+      viewBox="0 0 220 18"
+      fill="none"
+      className="w-[175px] sm:w-[210px] h-[16px] mx-auto my-5 select-none pointer-events-none"
+      aria-hidden="true"
+    >
+      {/* Fading hairline arms */}
+      <line
+        x1="0"
+        y1="9"
+        x2="86"
+        y2="9"
+        stroke="url(#fleuron-left)"
+        strokeWidth="0.75"
+      />
+      <line
+        x1="134"
+        y1="9"
+        x2="220"
+        y2="9"
+        stroke="url(#fleuron-right)"
+        strokeWidth="0.75"
+      />
+      {/* Symmetric vintage scrollwork flourish */}
+      <path
+        d="M 92,9 C 95,4 102,4 104,8.5 C 105,11 102,13 100,11.5 C 98.5,10.2 100,8 102.5,8.5"
+        stroke="#C6A16A"
+        strokeWidth="0.8"
+        strokeOpacity="0.82"
         strokeLinecap="round"
+      />
+      <path
+        d="M 128,9 C 125,4 118,4 116,8.5 C 115,11 118,13 120,11.5 C 121.5,10.2 120,8 117.5,8.5"
+        stroke="#C6A16A"
+        strokeWidth="0.8"
+        strokeOpacity="0.82"
+        strokeLinecap="round"
+      />
+      {/* Central bud */}
+      <path
+        d="M 106,9.5 C 108,5 112,5 114,9.5 C 112,13.5 108,13.5 106,9.5 Z"
+        stroke="#C6A16A"
+        strokeWidth="0.8"
+        fill="#17100D"
+      />
+      <circle cx="110" cy="9.2" r="1" fill="#C6A16A" fillOpacity="0.85" />
+
+      <defs>
+        <linearGradient id="fleuron-left" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#C6A16A" stopOpacity="0" />
+          <stop offset="100%" stopColor="#C6A16A" stopOpacity="0.7" />
+        </linearGradient>
+        <linearGradient id="fleuron-right" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#C6A16A" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#C6A16A" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+/** Subtle wide double-line stepped Western bracket frame along bottom edge */
+function BottomBracketRule() {
+  return (
+    <svg
+      viewBox="0 0 1200 22"
+      preserveAspectRatio="none"
+      fill="none"
+      className="w-full h-[18px] mt-7 sm:mt-8 select-none pointer-events-none"
+      aria-hidden="true"
+    >
+      {/* Outer stepped bracket line */}
+      <path
+        d="M 2,1 L 2,14 L 10,18 L 588,18 L 600,13 L 612,18 L 1190,18 L 1198,14 L 1198,1"
+        stroke="#C6A16A"
+        strokeWidth="0.8"
+        strokeOpacity="0.45"
+        vectorEffect="non-scaling-stroke"
+      />
+      {/* Inner delicate parallel hairline */}
+      <path
+        d="M 14,13.5 L 586,13.5 M 614,13.5 L 1186,13.5"
+        stroke="#C6A16A"
+        strokeWidth="0.55"
+        strokeOpacity="0.28"
+        vectorEffect="non-scaling-stroke"
+      />
+      {/* Center diamond pip */}
+      <polygon
+        points="600,10 604,14 600,18 596,14"
+        fill="#17100D"
+        stroke="#C6A16A"
+        strokeWidth="0.75"
+        strokeOpacity="0.6"
+        vectorEffect="non-scaling-stroke"
       />
     </svg>
   );
 }
 
-/* ── Closing divider ── */
-function ClosingDivider() {
-  return (
-    <div style={{ margin: "1.5rem 0", opacity: 0.25 }}>
-      <svg
-        viewBox="0 0 500 8"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        style={{ width: "100%", height: "7px", display: "block" }}
-      >
-        <path
-          d="M0,4 Q62,2 125,4 Q187,6 250,4 Q312,2 375,4 Q437,6 500,4"
-          fill="none"
-          stroke="#3A2010"
-          strokeWidth="1"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   Main component
-═══════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════
+   MAIN ABOUT SECTION COMPONENT
+   Intentionally compact single-column editorial band bridging Hero & Projects.
+═══════════════════════════════════════════════════════════════════════ */
 export default function AboutSection() {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px 0px" });
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { once: true, margin: "-60px 0px" });
+  const reduceMotion = Boolean(useReducedMotion());
 
   return (
     <section
       id="about"
-      ref={ref}
+      ref={sectionRef}
       aria-label="About section"
-      style={{
-        /* Keep website's dark brown background — no overrides */
-        background: "#17100D",
-        padding: "6rem 0 8rem",
-        overflow: "hidden",
-      }}
+      className="relative z-10 w-full overflow-x-hidden scroll-mt-20"
     >
-      {/* ─── Chapter eyebrow (unchanged) ──────────────────────────── */}
-      <motion.div
-        variants={fadeUp(0)}
-        initial="hidden"
-        animate={inView ? "visible" : "hidden"}
+      {/* Subtle top hairline separating Hero from About */}
+      <div
+        aria-hidden="true"
+        className="w-full h-px"
         style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "0.75rem",
-          marginBottom: "2.5rem",
+          background:
+            "linear-gradient(to right, transparent, rgba(198,161,106,0.22) 15%, rgba(198,161,106,0.22) 85%, transparent)",
         }}
-      >
-        <span
-          style={{
-            width: "50px",
-            height: "1px",
-            background: "linear-gradient(to right, transparent, #D6BD91)",
-            display: "block",
-          }}
-        />
-        <span
-          className="font-rye"
-          style={{
-            color: "#D6BD91",
-            fontSize: "11px",
-            letterSpacing: "0.3em",
-            textTransform: "uppercase",
-          }}
-        >
-          Chapter II
-        </span>
-        <span
-          style={{
-            width: "50px",
-            height: "1px",
-            background: "linear-gradient(to left, transparent, #D6BD91)",
-            display: "block",
-          }}
-        />
-      </motion.div>
+      />
 
-      {/* ─── Parchment sheet ──────────────────────────────────────── */}
-      {/*
-        Outer wrapper: 90 % of viewport, capped at 1250 px.
-        CSS-grid trick: both the <img> and the text <div> share the
-        same grid cell (column 1 / row 1). The row height equals the
-        taller of the two siblings, so:
-          • Desktop: image is taller → it sets the height, text sits
-            vertically centred inside.
-          • Mobile: text is taller → image stretches to fill
-            (black edges remain invisible via mix-blend-mode: lighten).
-      */}
-      <motion.div
-        variants={fadeUp(0.1)}
-        initial="hidden"
-        animate={inView ? "visible" : "hidden"}
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr",
-          gridTemplateRows: "1fr",
-          width: "90%",
-          maxWidth: "1250px",
-          margin: "0 auto",
-          /* No background, no border-radius, no box-shadow rectangle */
-        }}
-      >
-        {/* ── Parchment image — blends black edges into dark bg ── */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/parchment2.jpg"
-          alt=""
-          aria-hidden="true"
-          style={{
-            gridColumn: "1",
-            gridRow: "1",
-            width: "100%",
-            height: "100%",
-            objectFit: "fill",   /* fills the grid cell; slight vertical stretch on mobile is acceptable */
-            display: "block",
-            /*
-              lighten blending:
-                pixel = max(source, destination)
-              Black source pixel (0,0,0) → destination (#17100D) wins → invisible edge.
-              Warm parchment pixel (e.g. #D4A85A) → parchment wins → shows naturally.
-            */
-            mixBlendMode: "lighten",
-            userSelect: "none",
-            pointerEvents: "none",
-            /* Minimum height so the parchment is never too flat on tiny screens */
-            minHeight: "clamp(380px, 66.6vw, 855px)",
-          }}
-        />
-
-        {/* ── Text content layer ── */}
-        {/*
-          Sits in the same grid cell, above the image (z-index 1).
-          Percentage-based padding keeps text safely inside the
-          parchment's visible warm area, away from the dark burnt edges.
-          The burnt border is roughly 6–8 % of the image on each side.
-        */}
-        <div
-          style={{
-            gridColumn: "1",
-            gridRow: "1",
-            alignSelf: "center",
-            zIndex: 1,
-            padding:
-              "clamp(2.5rem, 9%, 5.5rem) clamp(2rem, 11%, 7rem)",
-          }}
-        >
-          {/* ── "THE STORY SO FAR" label + ink rule ── */}
+      {/* Same horizontal container alignment (`max-w-7xl mx-auto px-6`) as ProjectsSection */}
+      <div className="max-w-7xl mx-auto px-6 pt-14 pb-4 sm:pt-16 sm:pb-5">
+        <div className="max-w-[700px] mx-auto flex flex-col items-center text-center">
+          {/* Small decorative uppercase label */}
           <motion.div
-            variants={fadeUp(0.2)}
+            variants={makeFadeUp(0, reduceMotion)}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.65rem",
-              marginBottom: "1.5rem",
-            }}
           >
-            <span
-              className="font-rye"
-              style={{
-                color: "#2C1810",
-                fontSize: "clamp(9px, 1.1vw, 12px)",
-                letterSpacing: "0.26em",
-                textTransform: "uppercase",
-                whiteSpace: "nowrap",
-                opacity: 0.65,
-                lineHeight: 1,
-              }}
+            <p
+              className="font-rye text-[10px] sm:text-[11px] uppercase tracking-[0.26em] select-none"
+              style={{ color: "#C6A16A", opacity: 0.85 }}
             >
-              The Story So Far
-            </span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <InkRule flex opacity={0.28} />
-            </div>
+              CHAPTER II / THE PERSON BEHIND
+            </p>
+            <LabelOrnament />
           </motion.div>
 
-          {/* ── Main heading ── */}
-          <motion.h2
-            variants={fadeUp(0.3)}
+          {/* Single-paragraph Cormorant Garamond introduction */}
+          <motion.p
+            variants={makeFadeUp(0.1, reduceMotion)}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            className="font-rye"
+            className="font-cormorant mt-5 sm:mt-6 font-normal leading-[1.45]"
             style={{
-              color: "#2C1810",
-              fontSize: "clamp(1.8rem, 4.5vw, 3.25rem)",
-              lineHeight: 1.1,
-              marginBottom: "1.75rem",
-              letterSpacing: "0.01em",
+              fontSize: "clamp(1.25rem, 2.15vw, 1.78rem)",
+              color: "#F0E2C5",
             }}
           >
-            Howdy, I&apos;m Utkarsh.
-          </motion.h2>
+            I&apos;m a Computer Science student at IIIT Nagpur who enjoys building
+            useful software and understanding how things work beneath the surface.
+          </motion.p>
 
-          {/* ── Body paragraphs ── */}
+          {/* Decorative scrollwork divider + italic closing line */}
           <motion.div
-            variants={fadeUp(0.4)}
+            variants={makeFadeUp(0.2, reduceMotion)}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            style={{ maxWidth: "68ch" }}
+            className="w-full flex flex-col items-center"
           >
+            <FleuronDivider />
             <p
-              className="font-body"
+              className="font-cormorant italic leading-relaxed"
               style={{
-                color: "#2C1810",
-                fontSize: "clamp(0.875rem, 1.5vw, 1.025rem)",
-                lineHeight: 1.9,
-                marginBottom: "1.15rem",
-                opacity: 0.82,
+                fontSize: "clamp(1rem, 1.35vw, 1.18rem)",
+                color: "#C5B69D",
+                letterSpacing: "0.02em",
               }}
             >
-              I&apos;m a full-stack developer with a strong lean toward the backend — the kind of engineer who
-              finds genuine satisfaction in a clean API, a well-structured database, and logic that actually
-              holds up under pressure. I&apos;ve built things that run in production, broken things in
-              development, and learned more from the latter than the former.
-            </p>
-            <p
-              className="font-body"
-              style={{
-                color: "#2C1810",
-                fontSize: "clamp(0.875rem, 1.5vw, 1.025rem)",
-                lineHeight: 1.9,
-                marginBottom: "1.15rem",
-                opacity: 0.82,
-              }}
-            >
-              My toolkit spans Node.js, TypeScript, PostgreSQL, and a growing list of frameworks I&apos;ve
-              picked up along the way. On the frontend, I work with React and Next.js — building interfaces
-              that are fast, accessible, and don&apos;t get in the user&apos;s way. I care about the craft,
-              not just the output.
-            </p>
-            <p
-              className="font-body"
-              style={{
-                color: "#2C1810",
-                fontSize: "clamp(0.875rem, 1.5vw, 1.025rem)",
-                lineHeight: 1.9,
-                opacity: 0.82,
-              }}
-            >
-              Outside of work, I&apos;m usually deep in a side project, chasing a tricky bug, or reading
-              about something that has absolutely nothing to do with code — which somehow always ends up
-              influencing the way I think about it.
-            </p>
-          </motion.div>
-
-          {/* ── Closing divider + italic line ── */}
-          <motion.div
-            variants={fadeUp(0.55)}
-            initial="hidden"
-            animate={inView ? "visible" : "hidden"}
-          >
-            <ClosingDivider />
-            <p
-              className="font-cormorant"
-              style={{
-                color: "#2C1810",
-                fontSize: "clamp(1.05rem, 2vw, 1.35rem)",
-                fontStyle: "italic",
-                lineHeight: 1.6,
-                opacity: 0.75,
-                textAlign: "center",
-                letterSpacing: "0.015em",
-              }}
-            >
-              Still learning. Still building. Always exploring.
+              Always curious. Always building.
             </p>
           </motion.div>
         </div>
-      </motion.div>
+
+        {/* Bottom Western stepped bracket transition into Projects */}
+        <motion.div
+          variants={makeFadeIn(0.26, reduceMotion)}
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+        >
+          <BottomBracketRule />
+        </motion.div>
+      </div>
     </section>
   );
 }

@@ -27,120 +27,6 @@ const fadeIn = (delay = 0) => ({
 });
 
 /* ═══════════════════════════════════════════════════════════════════════
-   BACKGROUND — TOPOGRAPHIC CONTOURS & SIDE SURVEY RULER
-   Matches the cartographic atmosphere of ProjectsSection.
-═══════════════════════════════════════════════════════════════════════ */
-function BackgroundTopoContours() {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 pointer-events-none select-none overflow-hidden"
-      style={{ opacity: 0.14 }}
-    >
-      <svg
-        viewBox="0 0 1440 900"
-        fill="none"
-        className="w-full h-full"
-        preserveAspectRatio="xMidYMid slice"
-      >
-        {[
-          "M -80,170 C 160,90 420,250 710,160 C 1000,70 1240,210 1520,120",
-          "M -80,210 C 170,130 430,290 720,200 C 1010,110 1250,250 1520,160",
-          "M -80,250 C 180,170 440,330 730,240 C 1020,150 1260,290 1520,200",
-          "M -80,290 C 190,210 450,370 740,280 C 1030,190 1270,330 1520,240",
-          "M 460,-40 C 420,150 310,330 140,510 C -20,680 -80,820 -80,920",
-          "M 505,-40 C 465,160 355,340 185,520 C 25,690 -40,830 -40,920",
-          "M 550,-40 C 510,170 400,350 230,530 C 70,700 5,840 5,920",
-          "M 920,940 C 970,740 1090,590 1260,470 C 1420,355 1490,200 1540,40",
-          "M 875,940 C 925,750 1045,600 1215,480 C 1375,365 1445,210 1495,40",
-          "M 80,690 C 250,625 400,710 560,645 C 720,580 845,685 1030,610",
-          "M 60,735 C 230,670 380,755 540,690 C 700,625 825,730 1010,655",
-        ].map((d, i) => (
-          <path
-            key={i}
-            d={d}
-            stroke="#C6A16A"
-            strokeWidth={i % 3 === 0 ? 0.9 : 0.55}
-          />
-        ))}
-      </svg>
-    </div>
-  );
-}
-
-function EdgeSurveyRulers() {
-  return (
-    <>
-      {/* Left map measurement ruler — same position & style as ProjectsSection */}
-      <div
-        aria-hidden="true"
-        className="hidden xl:block absolute left-5 top-24 bottom-16 w-6 pointer-events-none select-none"
-        style={{ opacity: 0.22 }}
-      >
-        <svg
-          width="24"
-          height="100%"
-          viewBox="0 0 24 600"
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          <line x1="6" y1="0" x2="6" y2="600" stroke="#C6A16A" strokeWidth="0.75" />
-          {Array.from({ length: 49 }).map((_, i) => {
-            const y = (i / 48) * 600;
-            const isMajor = i % 12 === 0;
-            const isMid = i % 6 === 0 && !isMajor;
-            return (
-              <line
-                key={i}
-                x1="6"
-                y1={y}
-                x2={6 + (isMajor ? 14 : isMid ? 9 : 5)}
-                y2={y}
-                stroke="#C6A16A"
-                strokeWidth={isMajor ? 1 : 0.65}
-              />
-            );
-          })}
-        </svg>
-      </div>
-
-      {/* Right map measurement ruler */}
-      <div
-        aria-hidden="true"
-        className="hidden xl:block absolute right-5 top-24 bottom-16 w-6 pointer-events-none select-none"
-        style={{ opacity: 0.22 }}
-      >
-        <svg
-          width="24"
-          height="100%"
-          viewBox="0 0 24 600"
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          <line x1="18" y1="0" x2="18" y2="600" stroke="#C6A16A" strokeWidth="0.75" />
-          {Array.from({ length: 49 }).map((_, i) => {
-            const y = (i / 48) * 600;
-            const isMajor = i % 12 === 0;
-            const isMid = i % 6 === 0 && !isMajor;
-            return (
-              <line
-                key={i}
-                x1="18"
-                y1={y}
-                x2={18 - (isMajor ? 14 : isMid ? 9 : 5)}
-                y2={y}
-                stroke="#C6A16A"
-                strokeWidth={isMajor ? 1 : 0.65}
-              />
-            );
-          })}
-        </svg>
-      </div>
-    </>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
    SOFTWARE ARCHITECTURE ILLUSTRATION (Left column antique blueprint)
    No enclosing card/background container — sits directly on the canvas.
 ═══════════════════════════════════════════════════════════════════════ */
@@ -943,35 +829,6 @@ function AcademicTopologyIllustration() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   BOTTOM DIAMOND STAR ORNAMENT
-═══════════════════════════════════════════════════════════════════════ */
-function DiamondStarOrnament() {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      className="w-7 h-7 sm:w-8 sm:h-8 select-none pointer-events-none"
-      aria-hidden="true"
-    >
-      <path
-        d="M 24,2 L 27.5,18.5 L 46,24 L 27.5,29.5 L 24,46 L 20.5,29.5 L 2,24 L 20.5,18.5 Z"
-        fill="#C6A16A"
-        fillOpacity="0.22"
-        stroke="#C6A16A"
-        strokeWidth="0.8"
-        strokeOpacity="0.75"
-      />
-      <path
-        d="M 24,11 L 26,21 L 37,24 L 26,27 L 24,37 L 22,27 L 11,24 L 22,21 Z"
-        fill="#F0E2C5"
-        fillOpacity="0.85"
-      />
-      <circle cx="24" cy="24" r="1.4" fill="#17100D" />
-    </svg>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
    SKILL PANEL (Engineering Plate)
 ═══════════════════════════════════════════════════════════════════════ */
 interface SkillPanelData {
@@ -1052,11 +909,10 @@ function SkillPanel({
       <div className="relative z-10 flex-1 flex items-start justify-between gap-2 min-h-0">
         {isMultiCol ? (
           <div
-            className={`relative z-10 w-full grid grid-cols-1 gap-x-3.5 gap-y-1 ${
-              wideLeftCol
-                ? "sm:grid-cols-[1.22fr_1fr]"
-                : "sm:grid-cols-2"
-            }`}
+            className={`relative z-10 w-full grid grid-cols-1 gap-x-3.5 gap-y-1 ${wideLeftCol
+              ? "sm:grid-cols-[1.22fr_1fr]"
+              : "sm:grid-cols-2"
+              }`}
           >
             {(skills as string[][]).map((col, cIdx) => (
               <ul key={cIdx} className="flex flex-col gap-1">
@@ -1186,21 +1042,16 @@ export default function SkillsSection() {
       id="skills"
       ref={sectionRef}
       aria-label="Chapter IV — The Art of Engineering: Skills"
-      className="relative w-full overflow-x-hidden lg:min-h-[100svh] flex flex-col"
-      style={{ background: "var(--bg-deep)" }}
+      className="relative z-10 w-full overflow-x-hidden lg:min-h-[100svh] flex flex-col"
     >
-      {/* Background Cartography */}
-      <BackgroundTopoContours />
-      <EdgeSurveyRulers />
-
       {/* Main Content Container — exact horizontal boundaries & navbar spacing as ProjectsSection */}
       <div
-        className="max-w-7xl mx-auto w-full relative z-10 flex-1 min-h-0 flex flex-col justify-between px-6 pt-24 pb-10 lg:pt-[7rem] lg:pb-5"
+        className="max-w-7xl mx-auto w-full relative z-10 flex-1 min-h-0 flex flex-col justify-between px-6 pt-24 pb-10 lg:pt-24 lg:pb-6"
       >
-        {/* Two-column Main Split: Left Editorial (~34%) + Right 2x3 Skill Grid (~66%) */}
+        {/* Two-column Main Split: Left Editorial (~36%) + Right 2x3 Skill Grid (~64%) */}
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-8 xl:gap-10 flex-1 min-h-0">
-          {/* ── LEFT COLUMN (~34%) ──────────────────────────────────── */}
-          <div className="w-full lg:w-[34%] flex flex-col justify-between min-h-0">
+          {/* ── LEFT COLUMN (~36%) ──────────────────────────────────── */}
+          <div className="w-full lg:w-[36%] flex flex-col justify-between min-h-0">
             <div>
               {/* Chapter label */}
               <motion.div
@@ -1210,8 +1061,8 @@ export default function SkillsSection() {
                 className="flex items-center gap-3 mb-3.5"
               >
                 <span
-                  className="font-inter text-[10px] sm:text-[11px] tracking-[0.26em] uppercase select-none"
-                  style={{ color: "#C6A16A", opacity: 0.88 }}
+                  className="font-rye text-[10px] sm:text-[11px] tracking-[0.26em] uppercase select-none"
+                  style={{ color: "#C6A16A", opacity: 0.85 }}
                 >
                   CHAPTER IV / THE FIELD MANUAL
                 </span>
@@ -1228,8 +1079,8 @@ export default function SkillsSection() {
                 variants={fadeUp(0.08)}
                 initial="hidden"
                 animate={inView ? "visible" : "hidden"}
-                className="font-rye uppercase leading-[0.98] tracking-tight"
-                style={{ fontSize: "clamp(1.95rem, 2.75vw, 2.65rem)" }}
+                className="font-rye uppercase leading-[1.02] tracking-tight"
+                style={{ fontSize: "clamp(2rem, 3.25vw, 3.25rem)" }}
               >
                 <span className="block text-[#F0E2C5]">THE ART OF</span>
                 <span className="block text-[#9F3025] mt-1">ENGINEERING.</span>
@@ -1261,12 +1112,12 @@ export default function SkillsSection() {
             </motion.div>
           </div>
 
-          {/* ── RIGHT COLUMN (~66%): 2x3 Skill Catalogue Grid ──────── */}
+          {/* ── RIGHT COLUMN (~64%): 2x3 Skill Catalogue Grid ──────── */}
           <motion.div
             variants={fadeIn(0.12)}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            className="w-full lg:w-[66%] flex-1 min-h-0"
+            className="w-full lg:w-[64%] flex-1 min-h-0"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-rows-3 gap-3.5 xl:gap-4 h-full">
               {skillPanels.map((panel, idx) => (
@@ -1323,16 +1174,13 @@ export default function SkillsSection() {
             FIELD CATALOGUE · SINGLE-VIEW FIELD INDEX
           </p>
 
-          {/* Right scale balance & Diamond Star ornament */}
-          <div className="hidden sm:flex items-center gap-3">
-            <span
-              className="font-inter text-[9px] tracking-[0.22em] uppercase"
-              style={{ color: "rgba(198,161,106,0.5)" }}
-            >
-              SCALE 1:1
-            </span>
-            <DiamondStarOrnament />
-          </div>
+          {/* Right scale balance */}
+          <span
+            className="hidden sm:inline-block font-inter text-[9px] tracking-[0.22em] uppercase"
+            style={{ color: "rgba(198,161,106,0.5)" }}
+          >
+            SCALE 1:1
+          </span>
         </motion.div>
       </div>
     </section>

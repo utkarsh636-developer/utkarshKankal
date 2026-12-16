@@ -1,8 +1,11 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-// import AboutSection from "@/components/AboutSection";
+import AboutSection from "@/components/AboutSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
+import ContactSection from "@/components/ContactSection";
+import ContinuousCartography from "@/components/ContinuousCartography";
+import ContinuousSurveyRulers from "@/components/ContinuousSurveyRulers";
 
 export default function Home() {
   return (
@@ -10,28 +13,22 @@ export default function Home() {
       <Navbar />
       <HeroSection />
 
-      {/* ── About ─────────────────────────────────────────────────── */}
-      {/* <AboutSection /> */}
+      <div className="relative" style={{ background: "var(--bg-deep)" }}>
+        <ContinuousCartography />
+        <ContinuousSurveyRulers />
 
-      {/* ── Projects ──────────────────────────────────────────────── */}
-      <ProjectsSection />
+        {/* ── About ───────────────────────────────────────────────── */}
+        <AboutSection />
 
-      {/* ── Skills ────────────────────────────────────────────────── */}
-      <SkillsSection />
+        {/* ── Projects ────────────────────────────────────────────── */}
+        <ProjectsSection />
 
-      <section
-        id="contact"
-        className="min-h-screen flex items-center justify-center"
-        style={{ background: "var(--bg-deep)" }}
-        aria-label="Contact section"
-      >
-        <p
-          className="font-rye text-sm tracking-widest uppercase"
-          style={{ color: "var(--muted)" }}
-        >
-          Contact — Coming Soon
-        </p>
-      </section>
+        {/* ── Skills ──────────────────────────────────────────────── */}
+        <SkillsSection />
+
+        {/* ── Contact ─────────────────────────────────────────────── */}
+        <ContactSection />
+      </div>
     </main>
   );
 }
