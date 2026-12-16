@@ -34,7 +34,7 @@ function SoftwareArchitectureBlueprint() {
   return (
     <div className="relative w-full select-none pointer-events-none">
       <svg
-        viewBox="0 0 390 252"
+        viewBox="0 0 390 232"
         fill="none"
         className="w-full h-auto max-h-[245px] xl:max-h-[268px]"
         role="img"
@@ -575,25 +575,6 @@ function SoftwareArchitectureBlueprint() {
         >
           data flow
         </text>
-
-        {/* Bottom drafting scale */}
-        <line x1="108" y1="236" x2="296" y2="236" stroke="#C6A16A" strokeWidth="0.5" strokeOpacity="0.38" />
-        {[108, 146, 184, 222, 260, 296].map((x, i) => (
-          <g key={x}>
-            <line x1={x} y1="233" x2={x} y2="239" stroke="#C6A16A" strokeWidth="0.5" strokeOpacity="0.45" />
-            <text
-              x={x}
-              y="247"
-              fontSize="5"
-              fontFamily="var(--font-inter), Inter, sans-serif"
-              fill="#C6A16A"
-              fillOpacity="0.45"
-              textAnchor="middle"
-            >
-              {i * 10}
-            </text>
-          </g>
-        ))}
       </svg>
     </div>
   );
@@ -1046,7 +1027,7 @@ export default function SkillsSection() {
     >
       {/* Main Content Container — exact horizontal boundaries & navbar spacing as ProjectsSection */}
       <div
-        className="max-w-7xl mx-auto w-full relative z-10 flex-1 min-h-0 flex flex-col justify-between px-6 pt-24 pb-10 lg:pt-24 lg:pb-6"
+        className="max-w-7xl mx-auto w-full relative z-10 flex-1 min-h-0 flex flex-col justify-between px-6 pt-24 pb-16 lg:pt-24 lg:pb-20"
       >
         {/* Two-column Main Split: Left Editorial (~36%) + Right 2x3 Skill Grid (~64%) */}
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-8 xl:gap-10 flex-1 min-h-0">
@@ -1131,57 +1112,6 @@ export default function SkillsSection() {
             </div>
           </motion.div>
         </div>
-
-        {/* ── BOTTOM FIELD-CATALOGUE MEASUREMENT SCALE ─────────────── */}
-        <motion.div
-          variants={fadeIn(0.32)}
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          className="relative mt-6 lg:mt-4 pt-3 flex items-center justify-between select-none pointer-events-none"
-        >
-          {/* Thin horizontal measurement scale line with tick marks */}
-          <div
-            aria-hidden="true"
-            className="absolute top-0 left-0 right-0 flex justify-between items-start"
-            style={{ borderTop: "1px solid rgba(198,161,106,0.28)" }}
-          >
-            {Array.from({ length: 25 }).map((_, i) => (
-              <span
-                key={i}
-                className="block"
-                style={{
-                  width: 1,
-                  height: i % 6 === 0 ? 7 : i % 3 === 0 ? 4 : 2.5,
-                  background: "rgba(198,161,106,0.4)",
-                }}
-              />
-            ))}
-          </div>
-
-          {/* Left scale code */}
-          <span
-            className="hidden sm:inline-block font-inter text-[9px] tracking-[0.22em] uppercase"
-            style={{ color: "rgba(198,161,106,0.5)" }}
-          >
-            SEC. IV · 01–06
-          </span>
-
-          {/* Centered label */}
-          <p
-            className="font-inter uppercase tracking-[0.24em] text-[9px] sm:text-[10px] mx-auto text-center"
-            style={{ color: "rgba(198,161,106,0.78)" }}
-          >
-            FIELD CATALOGUE · SINGLE-VIEW FIELD INDEX
-          </p>
-
-          {/* Right scale balance */}
-          <span
-            className="hidden sm:inline-block font-inter text-[9px] tracking-[0.22em] uppercase"
-            style={{ color: "rgba(198,161,106,0.5)" }}
-          >
-            SCALE 1:1
-          </span>
-        </motion.div>
       </div>
     </section>
   );

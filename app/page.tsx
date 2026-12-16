@@ -26,6 +26,20 @@ export default function Home() {
         {/* ── Skills ──────────────────────────────────────────────── */}
         <SkillsSection />
 
+        {/* ── Centered divider between Skills & Contact ───────────── */}
+        <div
+          aria-hidden="true"
+          className="relative z-10 max-w-7xl mx-auto px-6 flex justify-center"
+        >
+          <div
+            className="w-full max-w-5xl h-px"
+            style={{
+              background:
+                "linear-gradient(to right, transparent, rgba(198,161,106,0.45) 20%, rgba(198,161,106,0.45) 80%, transparent)",
+            }}
+          />
+        </div>
+
         {/* ── Contact ─────────────────────────────────────────────── */}
         <ContactSection />
       </div>

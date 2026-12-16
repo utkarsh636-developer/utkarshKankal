@@ -359,12 +359,12 @@ export default function ContactSection() {
       id="contact"
       ref={sectionRef}
       aria-label="Chapter V — The Correspondence: Contact"
-      className="relative z-10 w-full overflow-x-hidden lg:min-h-[100svh] flex flex-col justify-between"
+      className="relative z-10 w-full overflow-x-hidden scroll-mt-10 lg:min-h-[100svh] flex flex-col justify-between"
     >
       {/* ════════════════════════════════════════════════════════════════
           MAIN CONTENT CONTAINER — exact horizontal bounds as Projects & Skills
       ════════════════════════════════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto w-full relative z-10 flex-1 flex flex-col justify-center px-6 pt-24 pb-10 lg:pt-24 lg:pb-6">
+      <div className="max-w-7xl mx-auto w-full relative z-10 flex-1 flex flex-col justify-start px-6 pt-16 pb-10 lg:pt-20 lg:pb-8">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-12 xl:gap-16 w-full">
           {/* ────────────────────────────────────────────────────────────
               LEFT COLUMN (~52% width)
