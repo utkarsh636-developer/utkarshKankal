@@ -260,7 +260,7 @@ export default function ContactSection() {
     subject: "",
     message: "",
   });
-  const [website, setWebsite] = useState("");
+  const [hpField, setHpField] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [feedback, setFeedback] = useState<string>("");
@@ -343,7 +343,7 @@ export default function ContactSection() {
           email: values.email.trim(),
           subject: values.subject.trim(),
           message: values.message.trim(),
-          website,
+          hp_field: hpField,
         }),
       });
 
@@ -372,7 +372,7 @@ export default function ContactSection() {
           "Dispatch received. Thank you for reaching out — I will reply soon."
       );
       setValues({ name: "", email: "", subject: "", message: "" });
-      setWebsite("");
+      setHpField("");
       setErrors({});
     } catch {
       setSubmitState("error");
@@ -654,20 +654,23 @@ export default function ContactSection() {
                 noValidate
                 className="relative z-10 flex flex-col gap-3.5"
               >
-                {/* Honeypot anti-bot field (hidden from users and assistive tech) */}
+                {/* Honeypot anti-bot field (hidden from users, assistive tech, and browser autofill) */}
                 <div
                   aria-hidden="true"
                   className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
                 >
-                  <label htmlFor="dispatch-website">Website</label>
+                  <label htmlFor="dispatch-hp">Leave blank</label>
                   <input
-                    id="dispatch-website"
-                    name="website"
+                    id="dispatch-hp"
+                    name="hp_field"
                     type="text"
                     tabIndex={-1}
-                    autoComplete="off"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
+                    autoComplete="new-password"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    data-form-type="other"
+                    value={hpField}
+                    onChange={(e) => setHpField(e.target.value)}
                   />
                 </div>
 

@@ -189,3 +189,17 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* ─── Preserve dark espresso styling on browser autofill ──────────── */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: #F0E2C5;
+  -webkit-box-shadow: 0 0 0 1000px #120C09 inset;
+  box-shadow: 0 0 0 1000px #120C09 inset;
+  caret-color: #F0E2C5;
+  transition: background-color 5000s ease-in-out 0s;
+}

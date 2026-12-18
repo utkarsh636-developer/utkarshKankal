@@ -67,8 +67,8 @@ export function validateContactPayload(raw: unknown): ContactValidationResult {
 
   const record = raw as Record<string, unknown>;
 
-  // Honeypot field: real users never see or populate this hidden field.
-  if (typeof record.website === "string" && record.website.trim().length > 0) {
+  // Honeypot field: real users never see or populate this hidden trap field.
+  if (typeof record.hp_field === "string" && record.hp_field.trim().length > 0) {
     return {
       ok: false,
       status: 400,
