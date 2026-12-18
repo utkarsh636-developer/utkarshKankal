@@ -34,70 +34,68 @@ const makeFadeIn = (delay: number, reduceMotion: boolean) => ({
    ORNAMENTAL DIVIDERS (Recreated as crisp inline vector SVG)
 ═══════════════════════════════════════════════════════════════════════ */
 
-/** Top double-rule + central 4-point diamond star under "A LITTLE ABOUT ME" */
+/** Top double-rule + curved serif flare + hollow 4-point diamond star */
 function LabelOrnament() {
   return (
     <svg
-      viewBox="0 0 280 18"
+      viewBox="0 0 280 20"
       fill="none"
-      className="w-[210px] sm:w-[260px] h-[16px] mx-auto mt-2.5 select-none pointer-events-none"
+      className="w-[220px] sm:w-[270px] h-[18px] mx-auto mt-2.5 select-none pointer-events-none"
       aria-hidden="true"
     >
-      {/* Primary horizontal lines flanking center diamond */}
+      {/* Upper horizontal lines flanking center diamond */}
       <line
         x1="0"
-        y1="7"
+        y1="8"
         x2="128"
-        y2="7"
+        y2="8"
         stroke="url(#about-gold-left)"
-        strokeWidth="0.9"
+        strokeWidth="1.25"
+        strokeLinecap="round"
       />
       <line
         x1="152"
-        y1="7"
+        y1="8"
         x2="280"
-        y2="7"
+        y2="8"
         stroke="url(#about-gold-right)"
-        strokeWidth="0.9"
+        strokeWidth="1.25"
+        strokeLinecap="round"
       />
-      {/* Secondary hairline accent underneath */}
-      <line
-        x1="46"
-        y1="10.5"
-        x2="132"
-        y2="10.5"
-        stroke="url(#about-gold-left)"
-        strokeWidth="0.55"
-        strokeOpacity="0.6"
-      />
-      <line
-        x1="148"
-        y1="10.5"
-        x2="234"
-        y2="10.5"
-        stroke="url(#about-gold-right)"
-        strokeWidth="0.55"
-        strokeOpacity="0.6"
-      />
-      {/* Center 4-point diamond star */}
+      {/* Lower shorter lines curving gently downward around the diamond base */}
       <path
-        d="M 140,1.5 L 142.2,5.8 L 146.5,8 L 142.2,10.2 L 140,14.5 L 137.8,10.2 L 133.5,8 L 137.8,5.8 Z"
-        stroke="#C6A16A"
+        d="M 32,11.5 L 122,11.5 Q 130,11.5 132.5,16.5"
+        stroke="url(#about-gold-left)"
         strokeWidth="0.85"
-        fill="#17100D"
+        strokeOpacity="0.8"
+        strokeLinecap="round"
       />
-      <circle cx="140" cy="8" r="1.1" fill="#C6A16A" />
+      <path
+        d="M 248,11.5 L 158,11.5 Q 150,11.5 147.5,16.5"
+        stroke="url(#about-gold-right)"
+        strokeWidth="0.85"
+        strokeOpacity="0.8"
+        strokeLinecap="round"
+      />
+      {/* Hollow 4-point diamond star */}
+      <path
+        d="M 140,1.5 L 143,7 L 148.5,9 L 143,11 L 140,16.5 L 137,11 L 131.5,9 L 137,7 Z"
+        stroke="#C6A16A"
+        strokeWidth="1.15"
+        strokeLinejoin="round"
+        fill="none"
+      />
 
       <defs>
         <linearGradient id="about-gold-left" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#C6A16A" stopOpacity="0" />
-          <stop offset="45%" stopColor="#C6A16A" stopOpacity="0.7" />
+          <stop offset="0%" stopColor="#C6A16A" stopOpacity="0.1" />
+          <stop offset="25%" stopColor="#C6A16A" stopOpacity="0.85" />
           <stop offset="100%" stopColor="#C6A16A" stopOpacity="0.95" />
         </linearGradient>
         <linearGradient id="about-gold-right" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#C6A16A" stopOpacity="0.95" />
-          <stop offset="55%" stopColor="#C6A16A" stopOpacity="0.7" />
-          <stop offset="100%" stopColor="#C6A16A" stopOpacity="0" />
+          <stop offset="75%" stopColor="#C6A16A" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#C6A16A" stopOpacity="0.1" />
         </linearGradient>
       </defs>
     </svg>
@@ -108,59 +106,71 @@ function LabelOrnament() {
 function FleuronDivider() {
   return (
     <svg
-      viewBox="0 0 220 18"
+      viewBox="0 0 220 22"
       fill="none"
-      className="w-[175px] sm:w-[210px] h-[16px] mx-auto my-5 select-none pointer-events-none"
+      className="w-[185px] sm:w-[220px] h-[20px] mx-auto my-5 select-none pointer-events-none"
       aria-hidden="true"
     >
       {/* Fading hairline arms */}
       <line
         x1="0"
-        y1="9"
-        x2="86"
-        y2="9"
+        y1="10"
+        x2="68"
+        y2="10"
         stroke="url(#fleuron-left)"
-        strokeWidth="0.75"
+        strokeWidth="0.95"
+        strokeLinecap="round"
       />
       <line
-        x1="134"
-        y1="9"
+        x1="152"
+        y1="10"
         x2="220"
-        y2="9"
+        y2="10"
         stroke="url(#fleuron-right)"
-        strokeWidth="0.75"
-      />
-      {/* Symmetric vintage scrollwork flourish */}
-      <path
-        d="M 92,9 C 95,4 102,4 104,8.5 C 105,11 102,13 100,11.5 C 98.5,10.2 100,8 102.5,8.5"
-        stroke="#C6A16A"
-        strokeWidth="0.8"
-        strokeOpacity="0.82"
+        strokeWidth="0.95"
         strokeLinecap="round"
       />
+      {/* Left outward S-scroll spiral */}
       <path
-        d="M 128,9 C 125,4 118,4 116,8.5 C 115,11 118,13 120,11.5 C 121.5,10.2 120,8 117.5,8.5"
+        d="M 109.5,11.5 C 109,5.5 103,2.8 96,4.8 C 90,6.5 87,12.2 81,12.2 C 77,12.2 75.5,9.6 77,7.6 C 78.2,6 80.4,6.9 79.9,8.7"
         stroke="#C6A16A"
-        strokeWidth="0.8"
-        strokeOpacity="0.82"
+        strokeWidth="1.05"
+        strokeOpacity="0.9"
         strokeLinecap="round"
       />
-      {/* Central bud */}
+      {/* Right mirrored outward S-scroll spiral */}
       <path
-        d="M 106,9.5 C 108,5 112,5 114,9.5 C 112,13.5 108,13.5 106,9.5 Z"
+        d="M 110.5,11.5 C 111,5.5 117,2.8 124,4.8 C 130,6.5 133,12.2 139,12.2 C 143,12.2 144.5,9.6 143,7.6 C 141.8,6 139.6,6.9 140.1,8.7"
         stroke="#C6A16A"
-        strokeWidth="0.8"
-        fill="#17100D"
+        strokeWidth="1.05"
+        strokeOpacity="0.9"
+        strokeLinecap="round"
       />
-      <circle cx="110" cy="9.2" r="1" fill="#C6A16A" fillOpacity="0.85" />
+      {/* Symmetric tucked inner leaf accents */}
+      <path
+        d="M 105.5,11 C 102,10.5 98.5,12 97,14.5 C 99.8,14.2 103,12.8 105.5,11 Z"
+        fill="#C6A16A"
+        fillOpacity="0.8"
+      />
+      <path
+        d="M 114.5,11 C 118,10.5 121.5,12 123,14.5 C 120.2,14.2 117,12.8 114.5,11 Z"
+        fill="#C6A16A"
+        fillOpacity="0.8"
+      />
+      {/* Central hanging teardrop finial */}
+      <path
+        d="M 110,12.5 C 111.5,15 111.5,17.8 110,18.8 C 108.5,17.8 108.5,15 110,12.5 Z"
+        fill="#C6A16A"
+        fillOpacity="0.88"
+      />
 
       <defs>
         <linearGradient id="fleuron-left" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#C6A16A" stopOpacity="0" />
-          <stop offset="100%" stopColor="#C6A16A" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#C6A16A" stopOpacity="0.8" />
         </linearGradient>
         <linearGradient id="fleuron-right" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#C6A16A" stopOpacity="0.7" />
+          <stop offset="0%" stopColor="#C6A16A" stopOpacity="0.8" />
           <stop offset="100%" stopColor="#C6A16A" stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -236,18 +246,35 @@ export default function AboutSection() {
       {/* Same horizontal container alignment (`max-w-7xl mx-auto px-6`) as ProjectsSection */}
       <div className="max-w-7xl mx-auto px-6 pt-14 pb-4 sm:pt-16 sm:pb-5">
         <div className="max-w-[700px] mx-auto flex flex-col items-center text-center">
-          {/* Small decorative uppercase label */}
+          {/* Small decorative uppercase label with flanking lines */}
           <motion.div
             variants={makeFadeUp(0, reduceMotion)}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
+            className="flex flex-col items-center"
           >
-            <p
-              className="font-rye text-[10px] sm:text-[11px] uppercase tracking-[0.26em] select-none"
-              style={{ color: "#C6A16A", opacity: 0.85 }}
-            >
-              CHAPTER II / THE PERSON BEHIND
-            </p>
+            <div className="flex items-center justify-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-px w-10 sm:w-16 shrink-0"
+                style={{
+                  background: "linear-gradient(to left, #C6A16A, transparent)",
+                }}
+              />
+              <p
+                className="font-rye text-[10px] sm:text-[11px] uppercase tracking-[0.26em] select-none"
+                style={{ color: "#C6A16A", opacity: 0.85 }}
+              >
+                CHAPTER II / THE PERSON BEHIND
+              </p>
+              <span
+                aria-hidden="true"
+                className="h-px w-10 sm:w-16 shrink-0"
+                style={{
+                  background: "linear-gradient(to right, #C6A16A, transparent)",
+                }}
+              />
+            </div>
             <LabelOrnament />
           </motion.div>
 
