@@ -1014,9 +1014,9 @@ export default function ProjectsSection() {
 
                 {/* Stack */}
                 <div
-                  className="font-inter uppercase tracking-[0.17em] mt-6 pt-5"
+                  className="font-inter uppercase tracking-[0.15em] mt-6 pt-5"
                   style={{
-                    fontSize: "10px",
+                    fontSize: "12px",
                     color: "#8A7A68",
                     borderTop: "1px solid rgba(198,161,106,0.1)",
                   }}
@@ -1090,7 +1090,7 @@ export default function ProjectsSection() {
 
             <p
               className="font-inter mt-3 tracking-wider"
-              style={{ fontSize: "10px", color: "#8A7A68" }}
+              style={{ fontSize: "13px", color: "#8A7A68" }}
             >
               Node.js · TypeScript · Express · CLI · Vitest · Docker
             </p>
@@ -1141,7 +1141,7 @@ export default function ProjectsSection() {
 
             <p
               className="font-inter mt-2 tracking-wider"
-              style={{ fontSize: "10px", color: "#8A7A68" }}
+              style={{ fontSize: "13px", color: "#8A7A68" }}
             >
               React · Vite · Tailwind · Node.js · Express · MongoDB · Razorpay
             </p>
@@ -1199,7 +1199,7 @@ export default function ProjectsSection() {
 
             <p
               className="font-inter mt-2 tracking-wider"
-              style={{ fontSize: "10px", color: "#8A7A68" }}
+              style={{ fontSize: "13px", color: "#8A7A68" }}
             >
               React · Node.js · Express · MongoDB · JWT
             </p>
