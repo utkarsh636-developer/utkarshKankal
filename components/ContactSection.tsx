@@ -8,13 +8,13 @@ import { ArrowRight, ArrowUp, ArrowUpRight, FileText, Loader2 } from "lucide-rea
    PORTFOLIO CONTACT & ASSET CONFIGURATION
    - Email, LinkedIn, and GitHub URLs verified from user's resume.pdf.
    - Resume served from `/public/Utkarsh_Kankal_Resume.pdf` (matches Navbar.tsx).
-   - Dispatch API endpoint configurable via NEXT_PUBLIC_CONTACT_ENDPOINT.
+   - Dispatch API endpoint served by App Router at `/api/contact`.
 ═══════════════════════════════════════════════════════════════════════ */
 const CONTACT_EMAIL = "utkarsh63.kankal@gmail.com";
 const GITHUB_URL = "https://github.com/utkarsh636-developer";
 const LINKEDIN_URL = "https://www.linkedin.com/in/utkarsh-kankal-200152350/";
 const RESUME_URL = "/Utkarsh_Kankal_Resume.pdf";
-const DISPATCH_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "";
+const DISPATCH_ENDPOINT = "/api/contact";
 
 /* ═══════════════════════════════════════════════════════════════════════
    ANIMATION PRESETS
@@ -260,6 +260,7 @@ export default function ContactSection() {
     subject: "",
     message: "",
   });
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [feedback, setFeedback] = useState<string>("");
@@ -281,18 +282,37 @@ export default function ContactSection() {
 
   const validate = (form: FormValues): FormErrors => {
     const next: FormErrors = {};
-    if (!form.name.trim()) next.name = "Please enter your name.";
-    if (!form.email.trim()) {
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const subject = form.subject.trim();
+    const message = form.message.trim();
+
+    if (!name) {
+      next.name = "Please enter your name.";
+    } else if (name.length > 100) {
+      next.name = "Name must be 100 characters or fewer.";
+    }
+
+    if (!email) {
       next.email = "Please enter your email address.";
-    } else if (!EMAIL_REGEX.test(form.email.trim())) {
+    } else if (email.length > 254 || !EMAIL_REGEX.test(email)) {
       next.email = "Please enter a valid email address.";
     }
-    if (!form.subject.trim()) next.subject = "Please enter a subject.";
-    if (!form.message.trim()) {
-      next.message = "Please write a message before sending.";
-    } else if (form.message.trim().length < 10) {
-      next.message = "Please include at least 10 characters in your message.";
+
+    if (!subject) {
+      next.subject = "Please enter a subject.";
+    } else if (subject.length > 150) {
+      next.subject = "Subject must be 150 characters or fewer.";
     }
+
+    if (!message) {
+      next.message = "Please write a message before sending.";
+    } else if (message.length < 10) {
+      next.message = "Please include at least 10 characters in your message.";
+    } else if (message.length > 3000) {
+      next.message = "Message must be 3000 characters or fewer.";
+    }
+
     return next;
   };
 
@@ -305,14 +325,6 @@ export default function ContactSection() {
       setErrors(validationErrors);
       setSubmitState("error");
       setFeedback("Please review the highlighted fields before transmitting.");
-      return;
-    }
-
-    if (!DISPATCH_ENDPOINT) {
-      setSubmitState("error");
-      setFeedback(
-        "No dispatch backend endpoint is configured yet (NEXT_PUBLIC_CONTACT_ENDPOINT). Your message was not transmitted."
-      );
       return;
     }
 
@@ -331,16 +343,36 @@ export default function ContactSection() {
           email: values.email.trim(),
           subject: values.subject.trim(),
           message: values.message.trim(),
+          website,
         }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Dispatch failed with status ${response.status}`);
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+        fieldErrors?: FormErrors;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        if (data?.fieldErrors) {
+          setErrors(data.fieldErrors);
+        }
+        setSubmitState("error");
+        setFeedback(
+          data?.error ??
+            "Unable to transmit your dispatch right now. Please try again or reach out directly via email."
+        );
+        return;
       }
 
       setSubmitState("success");
-      setFeedback("Dispatch received. Thank you for reaching out — I will reply soon.");
+      setFeedback(
+        data.message ??
+          "Dispatch received. Thank you for reaching out — I will reply soon."
+      );
       setValues({ name: "", email: "", subject: "", message: "" });
+      setWebsite("");
       setErrors({});
     } catch {
       setSubmitState("error");
@@ -622,6 +654,23 @@ export default function ContactSection() {
                 noValidate
                 className="relative z-10 flex flex-col gap-3.5"
               >
+                {/* Honeypot anti-bot field (hidden from users and assistive tech) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
+                >
+                  <label htmlFor="dispatch-website">Website</label>
+                  <input
+                    id="dispatch-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
                 {/* YOUR NAME */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
