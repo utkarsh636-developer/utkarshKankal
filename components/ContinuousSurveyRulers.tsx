@@ -12,7 +12,7 @@ export default function ContinuousSurveyRulers() {
       {/* Left continuous measurement rail */}
       <div
         aria-hidden="true"
-        className="hidden xl:block absolute left-2 2xl:left-5 top-8 bottom-20 w-6 z-20 pointer-events-none select-none"
+        className="hidden xl:block absolute left-2 2xl:left-5 top-8 bottom-[116px] w-6 z-20 pointer-events-none select-none"
         style={{ opacity: 0.22 }}
       >
         <svg className="w-full h-full" fill="none">
@@ -57,12 +57,17 @@ export default function ContinuousSurveyRulers() {
             fill="url(#continuous-survey-left)"
           />
         </svg>
+        {/* Bottom major end-cap matching the top start cap */}
+        <span
+          className="block absolute bottom-0 left-[6px] w-[14px] h-[1px]"
+          style={{ backgroundColor: "#C6A16A" }}
+        />
       </div>
 
       {/* Right continuous measurement rail */}
       <div
         aria-hidden="true"
-        className="hidden xl:block absolute right-2 2xl:right-5 top-8 bottom-20 w-6 z-20 pointer-events-none select-none"
+        className="hidden xl:block absolute right-2 2xl:right-5 top-8 bottom-[116px] w-6 z-20 pointer-events-none select-none"
         style={{ opacity: 0.22 }}
       >
         <svg className="w-full h-full" fill="none">
@@ -107,6 +112,11 @@ export default function ContinuousSurveyRulers() {
             fill="url(#continuous-survey-right)"
           />
         </svg>
+        {/* Bottom major end-cap matching the top start cap */}
+        <span
+          className="block absolute bottom-0 right-[6px] w-[14px] h-[1px]"
+          style={{ backgroundColor: "#C6A16A" }}
+        />
       </div>
     </>
   );
