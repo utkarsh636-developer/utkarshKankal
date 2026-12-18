@@ -609,20 +609,6 @@ export default function ContactSection() {
               <FourPointStar className="absolute bottom-[11px] left-[11px] w-3 h-3" />
               <FourPointStar className="absolute bottom-[11px] right-[11px] w-3 h-3" />
 
-              {/* Subtle vertical engraved serial codes inside upper corners */}
-              <span
-                aria-hidden="true"
-                className="hidden sm:block absolute top-9 left-3 font-inter text-[7px] tracking-[0.22em] text-[#C6A16A]/35 select-none pointer-events-none [writing-mode:vertical-rl] rotate-180"
-              >
-                DISPATCH · 05
-              </span>
-              <span
-                aria-hidden="true"
-                className="hidden sm:block absolute top-9 right-3 font-inter text-[7px] tracking-[0.22em] text-[#C6A16A]/35 select-none pointer-events-none [writing-mode:vertical-rl]"
-              >
-                REG. 2026-UK
-              </span>
-
               {/* Form Header */}
               <div className="relative z-10 text-center pb-3.5 mb-4 border-b border-[#C6A16A]/30">
                 <h3 className="font-rye uppercase text-xl sm:text-[22px] tracking-[0.14em] text-[#F0E2C5]">
